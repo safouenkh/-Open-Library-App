@@ -1,0 +1,43 @@
+@if (book) {
+	<section class="book-details">
+		<div class="book-details__content">
+			<div class="book-details__cover-wrapper">
+				<img
+					class="book-details__cover"
+					[src]="getCoverUrl()"
+					[alt]="book.title"
+				/>
+			</div>
+			<div class="book-details__info">
+				<button
+					class="book-details__back-button"
+					type="button"
+					(click)="goBack()"
+				>
+					← Retour
+				</button>
+				<h2 class="book-details__title">{{ book.title }}</h2>
+				@if (book.subtitle) {
+					<h3 class="book-details__subtitle">{{ book.subtitle }}</h3>
+				}
+				<p class="book-details__year">
+					Première édition : <span>{{ getYear() }}</span>
+				</p>
+				<button
+					class="book-details__wishlist-button"
+					type="button"
+					(click)="toggleWishlist()"
+				>
+					{{ isInWishlist() ? 'Retirer de la wishlist' : 'Ajouter à la wishlist' }}
+				</button>
+				<p class="book-details__description">
+					{{ getDescription() }}
+				</p>
+			</div>
+		</div>
+	</section>
+} @else {
+	<section class="book-details book-details--loading">
+		<div class="book-details__loading">Chargement du livre...</div>
+	</section>
+}

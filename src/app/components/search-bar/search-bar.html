@@ -1,0 +1,40 @@
+<section class="search-bar">
+	<div class="search-bar__content">
+		<div class="search-bar__field">
+			<label for="title" class="search-bar__label">Titre du livre</label>
+			<div class="search-bar__input-wrapper">
+				<fa-icon class="search-bar__icon" [icon]="faMagnifyingGlass"></fa-icon>
+				<input
+					id="title"
+					type="text"
+					class="search-bar__input"
+					placeholder="Rechercher par titre..."
+					[value]="title"
+					(input)="onTitleInput($event)"
+				/>
+			</div>
+		</div>
+
+		<div class="search-bar__field">
+			<label for="year" class="search-bar__label">Année de première édition</label>
+			<div class="search-bar__input-wrapper">
+				<fa-icon class="search-bar__icon" [icon]="faMagnifyingGlass"></fa-icon>
+				<input
+					id="year"
+					type="number"
+					class="search-bar__input search-bar__input--year"
+					placeholder="Ex. 1998"
+					min="0"
+					[value]="year"
+					(input)="onYearInput($event)"
+				/>
+			</div>
+		</div>
+
+		<div class="search-bar__actions">
+			<button type="button" class="search-bar__reset" (click)="onReset()">
+				Réinitialiser
+			</button>
+		</div>
+	</div>
+</section>

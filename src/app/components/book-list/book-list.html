@@ -1,0 +1,37 @@
+<section class="book-list">
+	@if (booksList) {
+		<div class="book-list__content">
+			@for (book of booksList; track book.key) {
+				<article
+					class="book-card"
+					[routerLink]="['/books', getWorkId(book.key)]"
+					[queryParams]="{ year: book.first_publish_year }"
+				>
+					<div class="book-card__cover-wrapper">
+						<img
+							class="book-card__cover"
+							[src]="getCoverUrl(book.cover_id)"
+							[alt]="book.title"
+							loading="lazy"
+						/>
+						<button
+							type="button"
+							class="book-card__wishlist"
+							(click)="toggleWishlist(book, $event)"
+						>
+							<span
+								class="book-card__wishlist-icon"
+								[attr.data-active]="isInWishlist(book) ? 'true' : 'false'"
+							>
+								{{ isInWishlist(book) ? '♥' : '♡' }}
+							</span>
+						</button>
+					</div>
+					<h3 class="book-card__title">{{ book.title }}</h3>
+				</article>
+			}
+		</div>
+	} @else {
+		<div class="book-list__empty">Aucun livre à afficher pour le moment.</div>
+	}
+</section>

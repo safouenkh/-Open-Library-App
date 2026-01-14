@@ -1,0 +1,116 @@
+ :host {
+	display: block;
+}
+
+.head-bar {
+	background: linear-gradient(135deg, #1e293b, #0f172a);
+	color: #f9fafb;
+	padding: 1rem 2rem;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.55);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.head-bar__content {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.head-bar__brand {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.head-bar__logo {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: radial-gradient(circle at 20% 20%, #f97316, #ea580c 40%, #c2410c 75%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: #0f172a;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.7);
+}
+
+.head-bar__titles {
+	display: flex;
+	flex-direction: column;
+}
+
+.head-bar__title {
+	margin: 0;
+	font-size: 1.6rem;
+	font-weight: 650;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.head-bar__subtitle {
+	margin: 0.1rem 0 0;
+	font-size: 0.9rem;
+	color: #cbd5f5;
+}
+
+.head-bar__wishlist-button {
+	text-decoration: none;
+	font-size: 0.9rem;
+	color: #f9fafb;
+	padding: 0.45rem 1rem;
+	border-radius: 999px;
+	background: rgba(15, 23, 42, 0.5);
+	border: 1px solid rgba(148, 163, 184, 0.6);
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.7);
+	transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease,
+		box-shadow 0.15s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.head-bar__wishlist-button:hover {
+	background: #f97316;
+	color: #0f172a;
+	transform: translateY(-1px);
+	box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+}
+
+@media (max-width: 768px) {
+	.head-bar {
+		padding: 0.75rem 1rem;
+	}
+
+	.head-bar__title {
+		font-size: 1.25rem;
+	}
+
+	.head-bar__subtitle {
+		font-size: 0.8rem;
+	}
+
+	.head-bar__wishlist-button {
+		padding-inline: 0.8rem;
+		font-size: 0.85rem;
+	}
+}
+
+.head-bar__wishlist-count {
+	min-width: 1.4rem;
+	height: 1.4rem;
+	border-radius: 999px;
+	background: #f97316;
+	color: #0f172a;
+	font-size: 0.8rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 6px 15px rgba(15, 23, 42, 0.9);
+}
+

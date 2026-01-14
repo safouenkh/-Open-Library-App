@@ -1,0 +1,111 @@
+:host {
+	display: block;
+}
+
+.book-list {
+	padding: 2rem;
+}
+
+.book-list__content {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 1.75rem;
+}
+
+.book-card {
+	background: radial-gradient(circle at top left, #1f2937, #020617 55%);
+	border-radius: 1.25rem;
+	padding: 1rem 1rem 1.25rem;
+	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+	color: #e5e7eb;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, 0.15s ease;
+}
+
+.book-card:hover {
+	transform: translateY(-4px) scale(1.01);
+	box-shadow: 0 16px 40px rgba(15, 23, 42, 1);
+}
+
+.book-card__cover-wrapper {
+	width: 150px;
+	height: 220px;
+	border-radius: 0.75rem;
+	overflow: hidden;
+	background: #020617;
+	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+	margin-bottom: 0.75rem;
+	position: relative;
+}
+
+.book-card__cover {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.book-card__title {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 500;
+	color: #f9fafb;
+	line-height: 1.3;
+}
+
+.book-card__wishlist {
+	position: absolute;
+	top: 0.4rem;
+	right: 0.4rem;
+	border: none;
+	background: transparent;
+	padding: 0;
+	cursor: pointer;
+}
+
+.book-card__wishlist-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 999px;
+	font-size: 1rem;
+	color: #e5e7eb;
+	background: rgba(15, 23, 42, 0.7);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+	transition: background 0.15s ease, transform 0.1s ease, color 0.15s ease;
+}
+
+.book-card__wishlist-icon[data-active='true'] {
+	background: rgba(248, 113, 113, 0.9);
+	color: #f9fafb;
+}
+
+.book-card__wishlist-icon:hover {
+	transform: translateY(-1px) scale(1.03);
+}
+
+.book-list__empty {
+	max-width: 1100px;
+	margin: 1.5rem auto 0;
+	color: #9ca3af;
+	text-align: center;
+}
+
+@media (max-width: 768px) {
+	.book-list {
+		padding: 1.5rem 1rem;
+	}
+
+	.book-card__cover-wrapper {
+		width: 130px;
+		height: 195px;
+	}
+}
+

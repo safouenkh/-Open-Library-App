@@ -1,0 +1,60 @@
+<section class="wishlist">
+	<div class="wishlist__header">
+		<div class="wishlist__header-main">
+			<h2>Ma wishlist</h2>
+			<p>Les livres que vous avez ajoutés en favoris.</p>
+		</div>
+		<a
+			class="wishlist__back-button"
+			routerLink="/"
+		>
+			← Retour au catalogue
+		</a>
+	</div>
+
+	@if (items$ | async; as items) {
+		@if (items.length > 0) {
+			<div class="wishlist__grid">
+				@for (item of items; track item.key) {
+					<article class="wishlist-card">
+						<a
+							class="wishlist-card__cover-wrapper"
+							[routerLink]="['/books', getWorkId(item.key)]"
+							[queryParams]="{ year: item.first_publish_year }"
+						>
+							<img
+								class="wishlist-card__cover"
+								[src]="getCoverUrl(item.cover_id)"
+								[alt]="item.title"
+						/>
+						</a>
+						<div class="wishlist-card__body">
+							<h3 class="wishlist-card__title">{{ item.title }}</h3>
+							@if (item.first_publish_year) {
+								<p class="wishlist-card__year">
+									Première édition : {{ item.first_publish_year }}
+								</p>
+							}
+							<button
+								type="button"
+								class="wishlist-card__remove"
+								(click)="remove(item.key)"
+							>
+								Retirer de la wishlist
+							</button>
+						</div>
+					</article>
+				}
+			</div>
+		} @else {
+			<div class="wishlist__empty">
+				<p>Votre wishlist est vide.</p>
+				<p>Ajoutez des livres depuis le catalogue.</p>
+			</div>
+		}
+	} @else {
+		<div class="wishlist__empty">
+			<p>Chargement de votre wishlist...</p>
+		</div>
+	}
+</section>

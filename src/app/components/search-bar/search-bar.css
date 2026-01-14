@@ -1,0 +1,120 @@
+:host {
+	display: block;
+}
+
+.search-bar {
+	background: #020617;
+	padding: 1rem 2rem 1.25rem;
+	border-bottom-left-radius: 16px;
+	border-bottom-right-radius: 16px;
+	border-top: 1px solid rgba(31, 41, 55, 0.9);
+}
+
+.search-bar__content {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 2fr 1fr auto;
+	gap: 1.25rem;
+}
+
+.search-bar__field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.search-bar__label {
+	font-size: 0.85rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #9ca3af;
+}
+
+.search-bar__input-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: #020617;
+	border-radius: 0.9rem;
+	padding: 0.45rem 0.9rem;
+	border: 1px solid rgba(55, 65, 81, 0.9);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.search-bar__icon {
+	font-size: 0.95rem;
+	color: #9ca3af;
+}
+
+.search-bar__input {
+	flex: 1;
+	border: none;
+	outline: none;
+	background: transparent;
+	color: #f9fafb;
+	font-size: 0.95rem;
+	font-weight: 400;
+}
+
+.search-bar__input::placeholder {
+	color: #6b7280;
+}
+
+.search-bar__input--year::-webkit-outer-spin-button,
+.search-bar__input--year::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.search-bar__input-wrapper:focus-within {
+	border-color: #f97316;
+	box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.6);
+	background-color: #020617;
+}
+
+.search-bar__actions {
+	display: flex;
+	align-items: flex-end;
+}
+
+.search-bar__reset {
+	border: 1px solid rgba(55, 65, 81, 0.9);
+	background: transparent;
+	color: #f9fafb;
+	padding: 0.6rem 1.1rem;
+	border-radius: 0.85rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease,
+		color 0.15s ease, transform 0.1s ease;
+}
+
+.search-bar__reset:hover {
+	background: #0b1224;
+	border-color: #f97316;
+	color: #f97316;
+}
+
+.search-bar__reset:active {
+	transform: translateY(1px);
+}
+
+@media (max-width: 768px) {
+	.search-bar {
+		padding: 0.75rem 1rem 1.1rem;
+	}
+
+	.search-bar__content {
+		grid-template-columns: 1fr;
+	}
+
+	.search-bar__actions {
+		justify-content: flex-start;
+	}
+}
+
